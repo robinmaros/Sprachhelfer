@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Sprachhelfer</title>
+<meta name="description" content="Standardfragen am Schalter in der Sprache des Gegenübers anzeigen.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#141412">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/js/app.js"></script>
+</head>
+<body data-modus="geteilt" data-ansicht="schalter">
+
+<main id="gast"><div id="inhalt"></div></main>
+
+<section id="leiste" aria-label="Antwort auf Deutsch">
+  <div role="status"><span id="leiste-frage"></span><span id="leiste-antwort"></span></div>
+  <button id="seite" hidden></button>
+  <button id="drehen" aria-pressed="false">Umdrehen</button>
+</section>
+
+<section id="schalter" aria-label="Fragen auf Deutsch">
+  <form id="suchform" role="search">
+    <input id="suche" type="search" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false"
+      placeholder="Frage eintippen, z. B. „Geld“" aria-label="Standardfrage suchen">
+  </form>
+  <div class="werkzeuge">
+    <button id="neu">Neuer Reisender</button>
+    <select id="sprachwahl" aria-label="Sprache des Gegenübers"><option value="">Sprache: selbst wählen lassen</option></select>
+  </div>
+  <p id="meldung" role="status"></p>
+  <div id="listen"></div>
+  <h2>Anzeige</h2>
+  <div class="werkzeuge">
+    <button id="geteilt">Geteilter Bildschirm</button>
+    <button id="wechseln">Hin und her wechseln</button>
+    <button id="ton"></button>
+  </div>
+  <p>Prototyp, kein amtliches Produkt. Übersetzungen vor dem Einsatz von Muttersprachlern prüfen lassen. Ersetzt bei Belehrung oder Vernehmung keinen Dolmetscher. Antworten werden nicht gespeichert und verschwinden mit „Neuer Reisender“ oder beim Schließen der App.</p>
+</section>
+
+</body>
+</html>

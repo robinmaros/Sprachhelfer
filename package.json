@@ -1,0 +1,10 @@
+{
+  "name": "sprachhelfer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "npx --yes firebase-tools@latest emulators:start --only hosting --project demo-sprachhelfer",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" }
+}
