@@ -10,21 +10,15 @@
 
 > Prototyp, kein amtliches Produkt. Die Übersetzungen müssen vor dem Einsatz von Muttersprachlern geprüft werden. Ersetzt bei Belehrung oder Vernehmung keinen Dolmetscher.
 
-## Mit Firebase veröffentlichen (einmalig)
+## Veröffentlichen
 
-1. In der [Firebase Console](https://console.firebase.google.com) ein Projekt anlegen und unter **Hosting** auf „Jetzt starten“ gehen. Der kostenlose Spark-Tarif reicht.
-2. In der [Google Cloud Console](https://console.cloud.google.com/iam-admin/serviceaccounts) das gleiche Projekt wählen und ein Dienstkonto anlegen, mit den Rollen **Firebase Hosting Admin**, **Service Usage Consumer** und **API Keys Viewer**.
-3. Beim Dienstkonto unter „Schlüssel“ einen JSON-Schlüssel erstellen und herunterladen.
-4. In GitHub unter **Settings → Secrets and variables → Actions**:
-   - **Secret** `FIREBASE_SERVICE_ACCOUNT`: der komplette Inhalt der JSON-Datei
-   - **Variable** `FIREBASE_PROJECT_ID`: die Projekt-ID aus Firebase
-5. Unter **Actions** den letzten Lauf von „Test und Deploy“ neu starten. Danach ist die App unter `https://<projekt-id>.web.app` erreichbar.
+Die App läuft auf GitHub Pages: https://robinmaros.github.io/Sprachhelfer/
 
-Ab dann wird jeder Push auf `main` getestet und veröffentlicht. Der JSON-Schlüssel ist ein Passwort: nie ins Repository legen oder verschicken.
+Jeder Push auf `main` wird getestet und danach automatisch veröffentlicht (`.github/workflows/pages.yml`). Voraussetzung ist unter **Settings → Pages** die Quelle „GitHub Actions“.
 
 ## Entwickeln
 
-Kein Build-Schritt, keine Abhängigkeiten. `npm start` startet die App lokal (Firebase-Emulator), `npm test` prüft Übersetzungen und Suche.
+Kein Build-Schritt, keine Abhängigkeiten. `npm start` startet die App lokal, `npm test` prüft Übersetzungen und Suche.
 
 | Was | Wo |
 | --- | --- |

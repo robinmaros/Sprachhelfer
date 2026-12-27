@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "npx --yes firebase-tools@latest emulators:start --only hosting --project demo-sprachhelfer",
+    "start": "npx --yes serve public",
     "test": "node --test"
   },
   "engines": { "node": ">=20" }

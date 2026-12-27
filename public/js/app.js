@@ -12,8 +12,8 @@ const synth = window.speechSynthesis;
 // ---------- Einstellungen (bleiben auf dem Gerät, enthalten keine Antworten) ----------
 
 const einst = { modus: 'geteilt', gedreht: matchMedia('(pointer: coarse)').matches, ton: true };
-try { Object.assign(einst, JSON.parse(localStorage.getItem('einstellungen'))); } catch { /* Standardwerte */ }
-const merken = () => { try { localStorage.setItem('einstellungen', JSON.stringify(einst)); } catch { /* privater Modus */ } };
+try { Object.assign(einst, JSON.parse(localStorage.getItem('sprachhelfer-einstellungen'))); } catch { /* Standardwerte */ }
+const merken = () => { try { localStorage.setItem('sprachhelfer-einstellungen', JSON.stringify(einst)); } catch { /* privater Modus */ } };
 
 // ---------- Gespräch (nur im Arbeitsspeicher) ----------
 
@@ -268,4 +268,4 @@ const wachhalten = () => {
 document.addEventListener('visibilitychange', wachhalten);
 wachhalten();
 
-navigator.serviceWorker?.register('/sw.js').catch(() => {});
+navigator.serviceWorker?.register('sw.js').catch(() => {});

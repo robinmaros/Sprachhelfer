@@ -33,6 +33,6 @@ test('jede Frage hat gültige Gruppe und Antworten', () => {
 test('alle JavaScript-Dateien sind offline verfügbar', () => {
   const sw = readFileSync('public/sw.js', 'utf8');
   for (const d of readdirSync('public/js', { recursive: true }).filter(d => d.endsWith('.js'))) {
-    assert.ok(sw.includes(`'/js/${d.replaceAll('\\', '/')}'`), `${d} fehlt in public/sw.js`);
+    assert.ok(sw.includes(`'js/${d.replaceAll('\\', '/')}'`), `${d} fehlt in public/sw.js`);
   }
 });
