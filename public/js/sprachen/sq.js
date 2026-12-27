@@ -43,6 +43,7 @@ export default {
     mitgruppe: 'Me miq ose grup',
     hier: 'Po, urdhëroni',
     handy: 'Në telefon',
+    karte: 'Kam kartë krediti',
     nurbar: 'Vetëm para në dorë',
     nurkarte: 'Vetëm kartë',
     fehlt: 'Nuk e kam',

@@ -43,6 +43,7 @@ export default {
     mitgruppe: 'با دوستان یا گروه',
     hier: 'بله، بفرمایید',
     handy: 'در تلفن همراهم',
+    karte: 'کارت اعتباری دارم',
     nurbar: 'فقط پول نقد',
     nurkarte: 'فقط کارت',
     fehlt: 'ندارم',

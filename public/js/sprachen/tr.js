@@ -43,6 +43,7 @@ export default {
     mitgruppe: 'Arkadaşlarla veya grupla',
     hier: 'Evet, buyurun',
     handy: 'Telefonumda',
+    karte: 'Kredi kartım var',
     nurbar: 'Sadece nakit',
     nurkarte: 'Sadece kart',
     fehlt: 'Bende yok',

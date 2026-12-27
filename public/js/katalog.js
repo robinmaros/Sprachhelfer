@@ -28,6 +28,7 @@ export const ANTWORTEN = {
   mitgruppe: { de: 'Mit Freunden/Gruppe', icon: 'gruppe' },
   hier: { de: 'Zeigt es vor', icon: 'ja' },
   handy: { de: 'Hat es auf dem Handy', icon: 'handy' },
+  karte: { de: 'Kreditkarte', icon: 'karte' },
   nurbar: { de: 'Hat nur Bargeld', icon: 'schein' },
   nurkarte: { de: 'Hat nur Karte', icon: 'karte' },
   fehlt: { de: 'Hat es nicht', icon: 'nein' },
@@ -52,11 +53,12 @@ const VORZEIGEN = ['hier', 'fehlt'];
 const VORZEIGEN_HANDY = ['hier', 'handy', 'fehlt'];
 
 // antwort: Liste von Antwort-Schlüsseln, 'zahl' oder 'datum'
+// zusatz: Antwort-Schlüssel, der bei 'zahl' allein oder zusätzlich zum Betrag gewählt werden kann
 // suche: zusätzliche Wörter, unter denen die Frage gefunden wird
 export const FRAGEN = [
   { id: 'zweck', gruppe: 'fragen', taste: 'Grund der Reise', de: 'Was ist der Grund für Ihre Reise?', antwort: ['urlaub', 'besuch', 'geschaeft', 'studium', 'arbeit', 'medizin', 'transit', 'anderes'], suche: 'warum weshalb wieso zweck reisezweck urlaub besuch arbeit' },
   { id: 'dauer', gruppe: 'fragen', taste: 'Wie lange bleiben?', de: 'Wie lange möchten Sie bleiben?', antwort: 'zahl', suche: 'dauer aufenthalt tage wochen monate zeit' },
-  { id: 'geld', gruppe: 'fragen', taste: 'Wie viel Geld dabei?', de: 'Wie viel Geld haben Sie dabei?', antwort: 'zahl', suche: 'bargeld euro mittel finanzen währung' },
+  { id: 'geld', gruppe: 'fragen', taste: 'Wie viel Geld dabei?', de: 'Wie viel Geld haben Sie dabei?', antwort: 'zahl', zusatz: 'karte', suche: 'bargeld euro mittel finanzen währung' },
   { id: 'unterkunft', gruppe: 'fragen', taste: 'Hotel oder Familie?', de: 'Haben Sie eine Hotelbuchung oder übernachten Sie bei der Familie?', antwort: ['hotel', 'familie', 'freunde', 'nichts'], suche: 'wo unterkunft schlafen wohnen adresse' },
   { id: 'rueckflug', gruppe: 'fragen', taste: 'Rückflugticket?', de: 'Haben Sie ein Rückflugticket?', antwort: JA_NEIN, suche: 'rückreise flugticket heimflug' },
   { id: 'versicherung', gruppe: 'fragen', taste: 'Kranken\u00ADversicherung?', de: 'Haben Sie eine Reisekrankenversicherung?', antwort: JA_NEIN, suche: 'kv krankenkasse police' },

@@ -43,6 +43,7 @@ export default {
     mitgruppe: 'Sa prijateljima ili grupom',
     hier: 'Da, izvolite',
     handy: 'U telefonu',
+    karte: 'Imam kreditnu karticu',
     nurbar: 'Samo gotovina',
     nurkarte: 'Samo kartica',
     fehlt: 'Nemam',

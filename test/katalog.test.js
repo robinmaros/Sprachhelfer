@@ -24,6 +24,7 @@ test('jede Frage hat gültige Gruppe und Antworten', () => {
   assert.equal(new Set(FRAGEN.map(f => f.id)).size, FRAGEN.length);
   for (const f of FRAGEN) {
     assert.ok(GRUPPEN.some(([id]) => id === f.gruppe), f.id);
+    if (f.zusatz) assert.ok(ANTWORTEN[f.zusatz], f.id);
     if (f.antwort === 'zahl') assert.ok(EINHEITEN[f.id], f.id);
     else if (f.antwort !== 'datum') for (const a of f.antwort) assert.ok(ANTWORTEN[a], `${f.id}: ${a}`);
   }

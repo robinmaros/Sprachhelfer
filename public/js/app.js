@@ -25,6 +25,7 @@ let ansicht = 'schalter'; // nur im Modus "wechseln": 'schalter' oder 'gast'
 let beantwortet = false;
 let zahl = '';
 let einheit = -1;
+let zusatz = false;
 let monat;
 let zurueckTimer;
 
@@ -33,6 +34,7 @@ function eingabeLeeren() {
   const h = new Date();
   zahl = '';
   einheit = -1;
+  zusatz = false;
   beantwortet = false;
   monat = new Date(h.getFullYear(), h.getMonth(), 1);
 }
@@ -58,16 +60,20 @@ function vorlesen() {
 
 // ---------- Seite der reisenden Person ----------
 
+// Betrag mit Einheit, oder nur der Zusatz (Kreditkarte) ohne Betrag
+const zahlFertig = () => (zahl ? einheit >= 0 : zusatz);
 const einheitText = e => e.text ?? sprache.einheiten[e.id];
 
 function zahlenfeld() {
   const einheiten = EINHEITEN[frage.id]
     .map((e, i) => `<button data-einheit="${i}" aria-pressed="${einheit === i}">${einheitText(e)}</button>`).join('');
+  const extra = frage.zusatz
+    ? `<button data-zusatz aria-pressed="${zusatz}">${symbol(ANTWORTEN[frage.zusatz].icon)}<span>${sprache.antworten[frage.zusatz]}</span></button>` : '';
   const ziffer = n => `<button data-ziffer="${n}">${n}</button>`;
   return `<div class="zahl">${zahl ? Number(zahl).toLocaleString('de-DE') : '–'}</div>
-    <div class="einheiten">${einheiten}</div>
+    <div class="einheiten">${einheiten}${extra}</div>
     <div class="tasten">${[1, 2, 3, 4, 5].map(ziffer).join('')}<button data-loeschen aria-label="⌫">⌫</button>
-    ${[6, 7, 8, 9, 0].map(ziffer).join('')}<button class="ok" data-ok aria-label="OK" ${zahl && einheit >= 0 ? '' : 'disabled'}>${symbol('ja')}</button></div>`;
+    ${[6, 7, 8, 9, 0].map(ziffer).join('')}<button class="ok" data-ok aria-label="OK" ${zahlFertig() ? '' : 'disabled'}>${symbol('ja')}</button></div>`;
 }
 
 function kalender() {
@@ -204,12 +210,15 @@ inhalt.addEventListener('click', e => {
   else if (d.antwort) antwortSetzen(ANTWORTEN[d.antwort].de);
   else if ('unklar' in d) antwortSetzen('Versteht die Frage nicht');
   else if (d.einheit) { einheit = Number(d.einheit); zeichnen(); }
+  else if ('zusatz' in d) { zusatz = !zusatz; zeichnen(); }
   else if (d.ziffer) { if (zahl.length < 8) zahl = String(Number(zahl + d.ziffer)); zeichnen(); }
   else if ('loeschen' in d) { zahl = zahl.slice(0, -1); zeichnen(); }
   else if ('ok' in d) {
     const e = EINHEITEN[frage.id][einheit];
     const n = Number(zahl);
-    antwortSetzen(`${n.toLocaleString('de-DE')} ${e.text ?? (n === 1 && e.einzahl ? e.einzahl : e.de)}`);
+    const betrag = zahl && `${n.toLocaleString('de-DE')} ${e.text ?? (n === 1 && e.einzahl ? e.einzahl : e.de)}`;
+    const extra = zusatz && ANTWORTEN[frage.zusatz].de;
+    antwortSetzen(betrag && extra ? `${betrag} + ${extra}` : betrag || `Nur ${extra}`);
   } else if (d.monat) { monat = new Date(monat.getFullYear(), monat.getMonth() + Number(d.monat), 1); zeichnen(); }
   else if (d.tag) {
     antwortSetzen(new Date(monat.getFullYear(), monat.getMonth(), Number(d.tag))

@@ -43,6 +43,7 @@ export default {
     mitgruppe: 'مع أصدقاء أو مجموعة',
     hier: 'نعم، تفضلوا',
     handy: 'على هاتفي',
+    karte: 'لدي بطاقة ائتمان',
     nurbar: 'نقود فقط',
     nurkarte: 'بطاقة فقط',
     fehlt: 'ليس لدي',

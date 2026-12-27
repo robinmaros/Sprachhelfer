@@ -43,6 +43,7 @@ export default {
     mitgruppe: 'З друзями чи групою',
     hier: 'Так, ось',
     handy: 'У телефоні',
+    karte: 'Є кредитна картка',
     nurbar: 'Лише готівка',
     nurkarte: 'Лише картка',
     fehlt: 'У мене немає',
