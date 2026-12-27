@@ -32,6 +32,7 @@
   <div class="werkzeuge">
     <button id="neu">Neuer Reisender</button>
     <select id="sprachwahl" aria-label="Sprache des Gegenübers"><option value="">Sprache: selbst wählen lassen</option></select>
+    <button id="zusammenfassung">Zusammenfassung</button>
   </div>
   <p id="meldung" role="status"></p>
   <div id="listen"></div>
@@ -43,6 +44,15 @@
   </div>
   <p>Prototyp, kein amtliches Produkt. Übersetzungen vor dem Einsatz von Muttersprachlern prüfen lassen. Ersetzt bei Belehrung oder Vernehmung keinen Dolmetscher. Antworten werden nicht gespeichert und verschwinden mit „Neuer Reisender“ oder beim Schließen der App.</p>
 </section>
+
+<dialog id="bericht" aria-labelledby="bericht-titel">
+  <h1 id="bericht-titel" tabindex="-1" autofocus>Zusammenfassung</h1>
+  <div id="bericht-inhalt"></div>
+  <div class="werkzeuge">
+    <button id="bericht-zu">Schließen</button>
+    <button id="bericht-neu">Neuer Reisender</button>
+  </div>
+</dialog>
 
 </body>
 </html>

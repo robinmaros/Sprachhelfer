@@ -20,6 +20,7 @@ const merken = () => { try { localStorage.setItem('sprachhelfer-einstellungen', 
 let sprache = null;
 let frage = null;
 let antworten = {};
+let gestellt = new Set(); // auch Fragen ohne Antwort, für die Zusammenfassung
 let ansicht = 'schalter'; // nur im Modus "wechseln": 'schalter' oder 'gast'
 let beantwortet = false;
 let zahl = '';
@@ -129,6 +130,7 @@ function schalterZeichnen() {
     $('listen').innerHTML = GRUPPEN.map(([id, titel]) =>
       `<h2>${titel}</h2><div class="liste">${liste.filter(f => f.gruppe === id).map(taste).join('')}</div>`).join('');
   }
+  $('zusammenfassung').disabled = !gestellt.size;
   $('sprachwahl').value = sprache?.code ?? '';
 }
 
@@ -165,6 +167,7 @@ function baldZurueck() {
 function fragen(id) {
   frage = FRAGEN.find(f => f.id === id);
   delete antworten[id];
+  gestellt.add(id);
   eingabeLeeren();
   still();
   feld.value = '';
@@ -231,14 +234,31 @@ feld.addEventListener('input', () => { schalterZeichnen(); $('schalter').scrollT
 feld.addEventListener('focus', () => document.body.classList.add('tippt'));
 feld.addEventListener('blur', () => document.body.classList.remove('tippt'));
 
-$('neu').onclick = () => {
+function neuerReisender() {
   spracheSetzen(null);
   frage = null;
   antworten = {};
+  gestellt = new Set();
   feld.value = '';
   eingabeLeeren();
   zumGast();
+}
+$('neu').onclick = neuerReisender;
+
+$('zusammenfassung').onclick = () => {
+  still();
+  const gruppen = GRUPPEN.map(([id, titel]) => [titel, FRAGEN.filter(f => f.gruppe === id && gestellt.has(f.id))]);
+  $('bericht-inhalt').innerHTML = `<p>Sprache: ${sprache?.de ?? 'nicht gewählt'}</p>` + gruppen
+    .filter(([, liste]) => liste.length)
+    .map(([titel, liste]) => `<h2>${titel}</h2><dl>${liste.map(f =>
+      `<div><dt>${f.taste}</dt><dd${antworten[f.id] ? '' : ' class="offen"'}>${antworten[f.id] ?? 'Keine Antwort'}</dd></div>`).join('')}</dl>`)
+    .join('');
+  $('bericht').showModal();
+  $('bericht').scrollTop = 0;
 };
+$('bericht-zu').onclick = () => $('bericht').close();
+$('bericht-neu').onclick = () => { $('bericht').close(); neuerReisender(); };
+
 $('sprachwahl').onchange = e => {
   spracheSetzen(e.target.value);
   zeichnen();

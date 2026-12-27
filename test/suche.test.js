@@ -8,7 +8,7 @@ const erste = t => suche(FRAGEN, t)[0]?.id;
 test('findet die passende Frage zuerst', () => {
   const faelle = {
     geld: 'geld', 'wie lange': 'dauer', warum: 'zweck', wo: 'unterkunft', 'wo schlafen Sie?': 'unterkunft',
-    allein: 'allein', reisepass: 'z_pass', ausweis: 'z_pass', visum: 'z_visum', warten: 'warten',
+    allein: 'allein', reisepass: 'z_pass', ausweis: 'z_pass', visum: 'z_visum', warten: 'warten', bargeld: 'z_geld', kreditkarte: 'z_geld',
     krankenvers: 'versicherung', 'Was ist der Grund für Ihre Reise?': 'zweck', 'Wann reisen Sie zurück?': 'rueckreise',
   };
   for (const [eingabe, id] of Object.entries(faelle)) assert.equal(erste(eingabe), id, eingabe);

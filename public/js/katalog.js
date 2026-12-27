@@ -28,6 +28,8 @@ export const ANTWORTEN = {
   mitgruppe: { de: 'Mit Freunden/Gruppe', icon: 'gruppe' },
   hier: { de: 'Zeigt es vor', icon: 'ja' },
   handy: { de: 'Hat es auf dem Handy', icon: 'handy' },
+  nurbar: { de: 'Hat nur Bargeld', icon: 'schein' },
+  nurkarte: { de: 'Hat nur Karte', icon: 'karte' },
   fehlt: { de: 'Hat es nicht', icon: 'nein' },
   klar: { de: 'Verstanden', icon: 'ja' },
 };
@@ -65,8 +67,7 @@ export const FRAGEN = [
   { id: 'z_visum', gruppe: 'zeigen', taste: 'Visum / Aufenthaltstitel', de: 'Bitte zeigen Sie mir Ihr Visum oder Ihren Aufenthaltstitel.', antwort: VORZEIGEN, suche: 'visa aufenthaltserlaubnis dokument papiere' },
   { id: 'z_hotel', gruppe: 'zeigen', taste: 'Hotelbuchung', de: 'Bitte zeigen Sie mir Ihre Hotelbuchung.', antwort: VORZEIGEN_HANDY, suche: 'reservierung unterkunft' },
   { id: 'z_ticket', gruppe: 'zeigen', taste: 'Rückflugticket', de: 'Bitte zeigen Sie mir Ihr Rückflugticket.', antwort: VORZEIGEN_HANDY, suche: 'flugticket bordkarte' },
-  { id: 'z_geld', gruppe: 'zeigen', taste: 'Bargeld', de: 'Bitte zeigen Sie mir Ihr Bargeld.', antwort: VORZEIGEN, suche: 'geldbörse euro' },
-  { id: 'z_karte', gruppe: 'zeigen', taste: 'Kreditkarten', de: 'Bitte zeigen Sie mir Ihre Kreditkarten.', antwort: VORZEIGEN, suche: 'bankkarte ec geld' },
+  { id: 'z_geld', gruppe: 'zeigen', taste: 'Bargeld / Kreditkarten', de: 'Bitte zeigen Sie mir Ihr Bargeld und Ihre Kreditkarten.', antwort: ['hier', 'nurbar', 'nurkarte', 'fehlt'], suche: 'geldbörse euro geld bankkarte karte ec' },
   { id: 'z_versicherung', gruppe: 'zeigen', taste: 'Kranken\u00ADversicherung', de: 'Bitte zeigen Sie mir den Nachweis Ihrer Reisekrankenversicherung.', antwort: VORZEIGEN_HANDY, suche: 'kv krankenkasse police' },
   { id: 'z_einladung', gruppe: 'zeigen', taste: 'Einladung / Adresse', de: 'Bitte zeigen Sie mir Ihre Einladung oder die Adresse Ihrer Unterkunft.', antwort: VORZEIGEN_HANDY, suche: 'verpflichtungserklärung einladungsschreiben wohnen' },
 

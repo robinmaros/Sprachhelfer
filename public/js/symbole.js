@@ -13,6 +13,8 @@ const PFADE = {
   ja: '<path d="m4 13 5 5L20 6"/>',
   nein: '<path d="M5 5l14 14M19 5 5 19"/>',
   handy: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+  schein: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>',
+  karte: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
   ton: '<path d="M4 9v6h4l5 4V5L8 9zM16 9c1.5 2 1.5 4 0 6M19 6c3 4 3 8 0 12"/>',
 };
 export const SYMBOLE = Object.keys(PFADE);

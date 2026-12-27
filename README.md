@@ -4,6 +4,7 @@
 
 - **Geteilter Bildschirm:** beide Seiten gleichzeitig, die Gastseite steht auf dem Kopf, damit das Gegenüber sie lesen kann.
 - **Hin und her wechseln:** immer eine Seite im Vollbild, nach der Antwort springt die App von selbst zurück.
+- **Zusammenfassung:** zeigt am Ende alle gestellten Fragen mit den Antworten auf Deutsch, bis „Neuer Reisender“ sie löscht.
 - **Sprachen:** Arabisch, Türkisch, Russisch, Ukrainisch, Persisch, Albanisch, Serbisch.
 - **Offline:** nach dem ersten Öffnen läuft die App ohne Internet und lässt sich auf dem Startbildschirm installieren.
 - **Datenschutz:** Antworten bleiben im Arbeitsspeicher und werden weder gespeichert noch übertragen. Es gibt keine Datenbank und kein Tracking.
